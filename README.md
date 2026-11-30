@@ -151,6 +151,13 @@ template doesn't wire that up — the AUR ties a package to one person's
 account and key, which isn't something a generic template should assume or
 automate on your behalf.
 
+## Checks on Dependabot merges
+
+Dependabot's auto-merge lands pull requests with `GITHUB_TOKEN`, so those heads
+of `main` start no `push` runs. `main-checks.yml` runs hourly and, when `main`'s
+head has no `ci` run, dispatches `ci` and the release workflow on it through
+`.ci/dispatch-main-checks.sh`.
+
 ## Labels, branch protection
 
 `main` requires a pull request before merging — nothing merges without a

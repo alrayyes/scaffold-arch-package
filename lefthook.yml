@@ -53,6 +53,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: main-checks-dispatch
+      run: ./.ci/test-dispatch-main-checks.sh
+
     - name: gitleaks
       run: gitleaks git --redact --no-banner
 
