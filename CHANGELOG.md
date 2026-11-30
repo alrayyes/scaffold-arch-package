@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.11](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.10...v1.0.11) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** check main after a Dependabot merge ([#85](https://github.com/alrayyes/scaffold-arch-package/issues/85)) ([4438231](https://github.com/alrayyes/scaffold-arch-package/commit/4438231e0d1165d606ef2092488f123feffbdb61)), closes [#84](https://github.com/alrayyes/scaffold-arch-package/issues/84)
+
 ## [1.0.10](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.9...v1.0.10) (2026-10-28)
 
 
