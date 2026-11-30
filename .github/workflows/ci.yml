@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch: # main-checks.yml, for heads a GITHUB_TOKEN merge made
 
 permissions:
   contents: read
@@ -99,6 +100,8 @@ jobs:
       # Preinstalled on the ubuntu-latest runner image — no separate action
       # or install step needed.
       - run: shellcheck .ci/*.sh example.sh
+      - name: main-checks dispatch test
+        run: ./.ci/test-dispatch-main-checks.sh
 
   docs:
     runs-on: ubuntu-latest
