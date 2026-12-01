@@ -97,9 +97,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Preinstalled on the ubuntu-latest runner image — no separate action
-      # or install step needed.
-      - run: shellcheck .ci/*.sh example.sh
+      # The image .github/shellcheck/Dockerfile pins, as the hooks run it.
+      - run: ./scripts/hook-tool.sh shellcheck .ci/*.sh example.sh
       - name: main-checks dispatch test
         run: ./.ci/test-dispatch-main-checks.sh
 

@@ -9,18 +9,13 @@ for whoever generates a project from it.
   markdownlint, and the [lefthook](https://lefthook.dev) that runs the git
   hooks. There's a `package.json`, but nothing here is JavaScript; it exists
   only so those tools resolve and stay pinned.
-- **Arch Linux, or a container of it**, for `makepkg` and
-  [`namcap`](https://gitlab.archlinux.org/pacman/namcap) —
-  `pacman -S --needed base-devel namcap`. Building a package needs a real
-  Arch userland, which most contributors' machines aren't, so neither is a
-  pre-commit dependency: `makepkg` (regenerating `.SRCINFO`) only runs at
-  pre-push, and `namcap` only runs in CI's pinned `archlinux` container via
-  `.ci/build-and-lint.sh` — which you can also run by hand the same way CI
-  does, given Arch or Docker.
-- **[ShellCheck](https://www.shellcheck.net)** on your `PATH` for the shell
-  scripts under `.ci/`.
-- **[gitleaks](https://github.com/gitleaks/gitleaks)** on your `PATH` for the
-  secret scan the hooks run. CI runs it from a pinned container image.
+- **[Docker](https://docs.docker.com/get-docker/)**. The hooks run
+  [ShellCheck](https://www.shellcheck.net),
+  [gitleaks](https://github.com/gitleaks/gitleaks) and `makepkg` (the
+  `.SRCINFO` check) from pinned images, through `scripts/hook-tool.sh`.
+  [`namcap`](https://gitlab.archlinux.org/pacman/namcap) only runs in CI's
+  pinned `archlinux` container via `.ci/build-and-lint.sh`, which you can run
+  by hand the same way, given Arch or Docker.
 
 One command installs the JS-side linters and the git hooks:
 
@@ -38,8 +33,8 @@ Every one of these is what a hook or CI runs — see `lefthook.yml` and
 `.github/workflows/*.yml` for exactly which.
 
 ```sh
-shellcheck .ci/*.sh
-gitleaks git --redact --no-banner
+./scripts/hook-tool.sh shellcheck .ci/*.sh
+./scripts/hook-tool.sh gitleaks git --redact --no-banner
 namcap PKGBUILD
 namcap example-git/PKGBUILD
 
