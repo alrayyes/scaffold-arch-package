@@ -87,7 +87,7 @@ it has no release step; it always builds off whatever `main` currently is.
 ```sh
 bun install                              # linters + git hooks
 
-shellcheck .ci/*.sh
+./scripts/hook-tool.sh shellcheck .ci/*.sh
 namcap PKGBUILD
 namcap example-git/PKGBUILD
 

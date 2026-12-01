@@ -14,11 +14,11 @@
 pre-commit:
   jobs:
     - name: gitleaks
-      run: gitleaks git --staged --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
 
     - name: shellcheck
       glob: "**/*.sh"
-      run: shellcheck {staged_files}
+      run: ./scripts/hook-tool.sh shellcheck {staged_files}
 
     # Prettier decides the layout, markdownlint then judges what Prettier
     # produced. The other order has markdownlint fixing something Prettier is
@@ -53,17 +53,19 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: hook-tool-test
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
+
     - name: main-checks-dispatch
       run: ./.ci/test-dispatch-main-checks.sh
 
     - name: gitleaks
-      run: gitleaks git --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
 
-    # Needs `makepkg` — present on an Arch machine, not elsewhere. CI runs
-    # the identical script inside the pinned archlinux container, so it's
-    # still the last real check even where this hook can't run locally.
+    # `makepkg` only exists on Arch, so the script runs in the same pinned
+    # archlinux image CI uses.
     - name: srcinfo-drift
-      run: ./.ci/check-srcinfo.sh
+      run: ./scripts/hook-tool.sh makepkg ./.ci/check-srcinfo.sh
 
     # Pure text inspection, no makepkg needed — runs everywhere this hook
     # does, unlike srcinfo-drift above.
