@@ -35,6 +35,7 @@ Every one of these is what a hook or CI runs — see `lefthook.yml` and
 ```sh
 ./scripts/hook-tool.sh shellcheck .ci/*.sh
 ./scripts/hook-tool.sh gitleaks git --redact --no-banner
+sh scripts/test-check-image-pins.sh && sh scripts/check-image-pins.sh  # one image, one version, in every file that pins it
 namcap PKGBUILD
 namcap example-git/PKGBUILD
 
