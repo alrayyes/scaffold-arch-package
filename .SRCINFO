@@ -1,6 +1,6 @@
 pkgbase = example
 	pkgdesc = Demo package built from the scaffold-arch-package template
-	pkgver = 1.0.11
+	pkgver = 1.0.12
 	pkgrel = 1
 	url = https://github.com/alrayyes/scaffold-arch-package
 	arch = x86_64
@@ -8,7 +8,7 @@ pkgbase = example
 	license = LicenseRef-custom
 	makedepends = make
 	depends = bash
-	source = example-1.0.11.tar.gz::https://github.com/alrayyes/scaffold-arch-package/archive/refs/tags/v1.0.11.tar.gz
-	sha256sums = e4727c4812b292c6295684ff8d3de12e1af172c36b56ef6590ca7c1fc801b79c
+	source = example-1.0.12.tar.gz::https://github.com/alrayyes/scaffold-arch-package/archive/refs/tags/v1.0.12.tar.gz
+	sha256sums = 0af927298020becabaf64f4f32e9f9e3f68fdc2720025bcfb905afd73977b0be
 
 pkgname = example
