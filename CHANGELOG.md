@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.12](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.11...v1.0.12) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** keep tool image pins outside .github/ ([#95](https://github.com/alrayyes/scaffold-arch-package/issues/95)) ([ee0bfb1](https://github.com/alrayyes/scaffold-arch-package/commit/ee0bfb1f7722d6337e25f7b84435cf889a403f35))
+
 ## [1.0.11](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.10...v1.0.11) (2026-11-30)
 
 
