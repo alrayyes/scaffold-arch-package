@@ -41,8 +41,8 @@ updates:
   # ci: because it changes the pipeline, not what ships.
   - package-ecosystem: docker
     directories:
-      - /.github/gitleaks
-      - /.github/shellcheck
+      - /docker/gitleaks
+      - /docker/shellcheck
     schedule:
       interval: weekly
     commit-message:
