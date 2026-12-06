@@ -5,7 +5,7 @@ for whoever generates a project from it.
 
 ## Getting set up
 
-- **[bun](https://bun.sh)** for the tooling — commitlint, Prettier,
+- **[bun](https://bun.sh)** for the tooling — commitlint, Biome,
   markdownlint, and the [lefthook](https://lefthook.dev) that runs the git
   hooks. There's a `package.json`, but nothing here is JavaScript; it exists
   only so those tools resolve and stay pinned.
@@ -44,7 +44,7 @@ makepkg --printsrcinfo > .SRCINFO
 (cd example-git && makepkg --printsrcinfo > .SRCINFO)
 ./.ci/check-srcinfo.sh          # fails if either drifted
 
-bun run format:check            # prettier --check, add --write to fix
+bun run format:check            # biome format, add --write to fix
 bun run lint:md
 ```
 
