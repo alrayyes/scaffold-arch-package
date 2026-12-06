@@ -98,7 +98,7 @@ makepkg --printsrcinfo > .SRCINFO                    # stable
 makepkg -si                              # build + install, stable
 (cd example-git && makepkg -si)          # build + install, rolling
 
-bun run format:check                     # prettier --check, add --write to fix
+bun run format:check                     # biome format, add --write to fix
 bun run lint:md
 ```
 
