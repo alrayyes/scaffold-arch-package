@@ -24,7 +24,7 @@ pre-commit:
     # produced. The other order has markdownlint fixing something Biome is
     # about to overwrite.
     - name: biome
-      glob: "*.{md,yml,yaml,json}"
+      glob: "*.{md,yml,yaml}"
       run: bunx biome format --write --no-errors-on-unmatched {staged_files}
       stage_fixed: true
 
