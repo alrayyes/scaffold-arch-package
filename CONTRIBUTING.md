@@ -65,6 +65,17 @@ exercises. See the comment at the top of each `PKGBUILD` and of
 `example.sh` for what to replace when adapting this template. `README.md`
 covers the two-channel design itself and how to publish to the AUR.
 
+## Dependency overrides
+
+`overrides` in `package.json` forces patched versions of transitive packages
+that `bun audit` flagged. `katex` is the odd one: `micromark-extension-math`
+asks for `^0.16.0`, and the advisory is only fixed from 0.18.2, so no version
+satisfies both. It works because markdownlint only uses the parser.
+
+Drop an override once every dependent's range allows a patched version. Run
+`bun why <package>` to see them, remove the override, then run `bun install`
+and `bun audit`.
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org/):
