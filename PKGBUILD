@@ -38,7 +38,7 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/alrayyes/scaffold-arch-pack
 # README.md's "Publishing to the AUR" section. The AUR rejects SKIP on a
 # non-VCS source, so this has to become a real sha256sum (`updpkgsums`)
 # before this ever gets pushed there.
-sha256sums=('0af927298020becabaf64f4f32e9f9e3f68fdc2720025bcfb905afd73977b0be')
+sha256sums=('1a7e9aa3738097d1aa8980507b6a558df4b42b17a5c53ebf32f7edc35965bcd2')
 
 build() {
   cd "scaffold-arch-package-$pkgver"
