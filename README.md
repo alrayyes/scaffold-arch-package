@@ -153,10 +153,35 @@ automate on your behalf.
 
 ## Checks on Dependabot merges
 
-Dependabot's auto-merge lands pull requests with `GITHUB_TOKEN`, so those heads
-of `main` start no `push` runs. `main-checks.yml` runs hourly and, when `main`'s
-head has no `ci` run, dispatches `ci` and the release workflow on it through
+Dependabot's auto-merge uses `RELEASE_TOKEN`, so a merge starts the `push`
+runs on `main` itself. `main-checks.yml` is the fallback for a head that a
+`GITHUB_TOKEN` merge made: it runs hourly and, when `main`'s head has no `ci`
+run, dispatches `ci` and the release workflow on it through
 `.ci/dispatch-main-checks.sh`.
+
+## Actions event policy
+
+The workflows here use `pull_request_target`. GitHub's default Actions policy
+has blocked that event on public repositories relying on the default since
+2026-12-02
+([changelog](https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/)).
+A public repository made from this
+template needs its own policy allowing the events its workflows use, or those
+workflows end in `startup_failure`:
+
+```sh
+gh api -X POST repos/<owner>/<repo>/actions/policies --input - <<'JSON'
+{"name":"allow-pull_request_target","enforcement":"active",
+ "rules":[{"type":"restrict_action_events",
+           "parameters":{"allowed_events":["pull_request_target","pull_request","push","schedule","workflow_dispatch"]}}]}
+JSON
+```
+
+`allowed_events` is an allow-list, so any event left out stops firing. Trim or
+extend the example to match the `on:` of the repository's own workflows. Changing
+an existing policy through the API (`PUT`) returned 404 for the owner's token, so
+edit it in the UI under Settings > Actions > Policies. See the
+[GitHub docs](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target).
 
 ## Labels, branch protection
 
