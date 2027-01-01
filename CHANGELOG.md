@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.13](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.12...v1.0.13) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** merge Dependabot pull requests with RELEASE_TOKEN ([#114](https://github.com/alrayyes/scaffold-arch-package/issues/114)) ([4292afb](https://github.com/alrayyes/scaffold-arch-package/commit/4292afbd2c1b6c19c74504bf4348d3203ab45205))
+
 ## [1.0.12](https://github.com/alrayyes/scaffold-arch-package/compare/v1.0.11...v1.0.12) (2026-12-04)
 
 
